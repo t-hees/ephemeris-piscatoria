@@ -172,56 +172,70 @@ function GallerySearchBar({ onSearch }: { onSearch: (searchParams: CatchSearchPa
 
   return (
     <div className="trip-search-bar">
-      <input
-        type="text"
-        placeholder={t.gallery.searchSpecies}
-        value={rawParams.species}
-        onChange={(e) => setRawParams({ ...rawParams, species: e.target.value })}
-        className="search-input"
-      />
-      <input
-        type="text"
-        placeholder={t.trip.searchLocation}
-        value={rawParams.location}
-        onChange={(e) => setRawParams({ ...rawParams, location: e.target.value })}
-        className="search-input"
-      />
-      <label className="form-label">{t.trip.from}</label>
-      <input
-        type="date"
-        value={rawParams.from}
-        onChange={(e) => setRawParams({ ...rawParams, from: e.target.value })}
-      />
-      <label className="form-label">{t.trip.to}</label>
-      <input
-        type="date"
-        value={rawParams.to}
-        onChange={(e) => setRawParams({ ...rawParams, to: e.target.value })}
-      />
-      <label className="form-label">{t.gallery.minSize}</label>
-      <input
-        className="trip-number-input"
-        type="number"
-        min="0"
-        value={rawParams.minSize}
-        onChange={(e) => setRawParams({ ...rawParams, minSize: e.target.value })}
-      />
-      <label className="form-label">{t.gallery.minWeight}</label>
-      <input
-        className="trip-number-input"
-        type="number"
-        min="0"
-        value={rawParams.minWeight}
-        onChange={(e) => setRawParams({ ...rawParams, minWeight: e.target.value })}
-      />
-      <label className="gallery-checkbox">
+      <div>
         <input
-          type="checkbox"
-          checked={rawParams.withImage}
-          onChange={(e) => setRawParams({ ...rawParams, withImage: e.target.checked })}
+          type="text"
+          placeholder={t.gallery.searchSpecies}
+          value={rawParams.species}
+          onChange={(e) => setRawParams({ ...rawParams, species: e.target.value })}
+          className="search-input"
         />
-        {t.gallery.withImage}
-      </label>
+      </div>
+      <div>
+        <input
+          type="text"
+          placeholder={t.trip.searchLocation}
+          value={rawParams.location}
+          onChange={(e) => setRawParams({ ...rawParams, location: e.target.value })}
+          className="search-input"
+        />
+      </div>
+      <div>
+        <label className="form-label">{t.trip.from}</label>
+        <input
+          type="date"
+          value={rawParams.from}
+          onChange={(e) => setRawParams({ ...rawParams, from: e.target.value })}
+        />
+      </div>
+      <div>
+        <label className="form-label">{t.trip.to}</label>
+        <input
+          type="date"
+          value={rawParams.to}
+          onChange={(e) => setRawParams({ ...rawParams, to: e.target.value })}
+        />
+      </div>
+      <div>
+        <label className="form-label">{t.gallery.minSize}</label>
+        <input
+          className="trip-number-input"
+          type="number"
+          min="0"
+          value={rawParams.minSize}
+          onChange={(e) => setRawParams({ ...rawParams, minSize: e.target.value })}
+        />
+      </div>
+      <div>
+        <label className="form-label">{t.gallery.minWeight}</label>
+        <input
+          className="trip-number-input"
+          type="number"
+          min="0"
+          value={rawParams.minWeight}
+          onChange={(e) => setRawParams({ ...rawParams, minWeight: e.target.value })}
+        />
+      </div>
+      <div>
+        <label className="gallery-checkbox">
+          <input
+            type="checkbox"
+            checked={rawParams.withImage}
+            onChange={(e) => setRawParams({ ...rawParams, withImage: e.target.checked })}
+          />
+          {t.gallery.withImage}
+        </label>
+      </div>
     </div>
   );
 }

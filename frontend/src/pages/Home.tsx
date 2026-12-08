@@ -201,43 +201,53 @@ function TripSearchBar({ onSearch }: { onSearch: (searchParams: TripSearchParams
 
   return (
     <div className="trip-search-bar">
-      <input
-        type="text"
-        placeholder={t.trip.searchLocation}
-        value={rawParams.location}
-        onChange={(e) => setRawParams({ ...rawParams, location: e.target.value })}
-        className="search-input"
-      />
-      <select
-        value={rawParams.environment}
-        onChange={(e) => setRawParams({ ...rawParams, environment: e.target.value as TripSearchParams["environment"] })}
-      >
-        <option value="">{t.trip.allEnvironments}</option>
-        {environmentList.map((environment) => (
-          <option key={environment} value={environment}>{t.trip.environmentElement[environment]}</option>
-        ))}
-      </select>
-      <label className="form-label">{t.trip.from}</label>
-      <input
-        type="date"
-        value={rawParams.from}
-        onChange={(e) => setRawParams({ ...rawParams, from: e.target.value })}
-      />
-      <label className="form-label">{t.trip.to}</label>
-      <input
-        type="date"
-        value={rawParams.to}
-        onChange={(e) => setRawParams({ ...rawParams, to: e.target.value })}
-      />
-      <label className="form-label">{t.trip.minCatches}</label>
-      <input
-        className="trip-number-input"
-        type="number"
-        min="0"
-        max="999"
-        value={rawParams.minCatches}
-        onChange={(e) => setRawParams({ ...rawParams, minCatches: e.target.value })}
-      />
+      <div>
+        <input
+          type="text"
+          placeholder={t.trip.searchLocation}
+          value={rawParams.location}
+          onChange={(e) => setRawParams({ ...rawParams, location: e.target.value })}
+          className="search-input"
+        />
+      </div>
+      <div>
+        <select
+          value={rawParams.environment}
+          onChange={(e) => setRawParams({ ...rawParams, environment: e.target.value as TripSearchParams["environment"] })}
+        >
+          <option value="">{t.trip.allEnvironments}</option>
+          {environmentList.map((environment) => (
+            <option key={environment} value={environment}>{t.trip.environmentElement[environment]}</option>
+          ))}
+        </select>
+      </div>
+      <div>
+        <label className="form-label">{t.trip.from}</label>
+        <input
+          type="date"
+          value={rawParams.from}
+          onChange={(e) => setRawParams({ ...rawParams, from: e.target.value })}
+        />
+      </div>
+      <div>
+        <label className="form-label">{t.trip.to}</label>
+        <input
+          type="date"
+          value={rawParams.to}
+          onChange={(e) => setRawParams({ ...rawParams, to: e.target.value })}
+        />
+      </div>
+      <div>
+        <label className="form-label">{t.trip.minCatches}</label>
+        <input
+          className="trip-number-input"
+          type="number"
+          min="0"
+          max="999"
+          value={rawParams.minCatches}
+          onChange={(e) => setRawParams({ ...rawParams, minCatches: e.target.value })}
+        />
+      </div>
     </div>
   );
 }
