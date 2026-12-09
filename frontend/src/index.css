@@ -201,6 +201,10 @@ hr {
   outline-offset: 1px;
 }
 
+.turnstile-container {
+  margin-top: 10px;
+}
+
 .form-submit-button {
   margin-top: 7px;
 }

@@ -29,3 +29,67 @@ nav a {
 nav a:hover {
   text-decoration: underline;
 }
+
+.navbar-outer-container {
+  gap: 0px;
+}
+
+.desktop-nav {
+}
+
+.mobile-nav-dropdown,
+.mobile-nav {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .desktop-nav {
+    display: none;
+  }
+
+  .mobile-nav {
+    display: grid;
+  }
+
+  .mobile-nav-dropdown {
+    position: absolute;
+    display: grid;
+    overflow: hidden;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.25s ease;
+  }
+
+  .mobile-nav-dropdown-inner {
+    overflow: hidden;
+    min-height: 0;
+    width: fit-content;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding-left: 15px;
+    padding-right: 15px;
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    z-index: 1000;
+  }
+
+  /* This adds bottom padding without clipping on top */
+  .mobile-nav-dropdown-inner::after {
+    content: "";
+    display: block;
+    flex-shrink: 0;
+    height: 15px;
+  }
+  .mobile-nav-dropdown-inner::before {
+    content: "";
+    display: block;
+    flex-shrink: 0;
+    height: 15px;
+  }
+
+  .mobile-nav-dropdown.expanded {
+    grid-template-rows: 1fr;
+    align-items: left;
+  }
+}

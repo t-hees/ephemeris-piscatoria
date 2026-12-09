@@ -38,7 +38,7 @@ describe("DemoNotice", () => {
 
   it("can switch the language", async () => {
     renderNotice();
-    await userEvent.click(screen.getByRole("button", { name: "DE" }));
+    await userEvent.click(screen.getAllByRole("button", { name: "DE" })[0]);
 
     expect(screen.getByRole("dialog", { name: translations.de.demoNotice.title })).toBeInTheDocument();
   });

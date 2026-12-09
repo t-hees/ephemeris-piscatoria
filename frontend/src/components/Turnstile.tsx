@@ -91,5 +91,5 @@ export function Turnstile({ siteKey, onToken, resetSignal, onError }: TurnstileP
     }
   }, [resetSignal]);
 
-  return <div ref={containerRef} />;
+  return <div className="turnstile-container" ref={containerRef} />;
 }

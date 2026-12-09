@@ -48,7 +48,7 @@ describe("LanguageProvider", () => {
 
   it("switches the language with the navbar button and remembers it", async () => {
     const { unmount } = renderWithLanguage();
-    await userEvent.click(screen.getByRole("button", { name: "DE" }));
+    await userEvent.click(screen.getAllByRole("button", { name: "DE" })[0]);
 
     expect(screen.getByText(translations.de.common.loading)).toBeInTheDocument();
     expect(document.documentElement.lang).toBe("de");
@@ -57,7 +57,7 @@ describe("LanguageProvider", () => {
     renderWithLanguage();
     expect(screen.getByText(translations.de.common.loading)).toBeInTheDocument();
 
-    await userEvent.click(screen.getByRole("button", { name: "EN" }));
+    await userEvent.click(screen.getAllByRole("button", { name: "EN" })[0]);
     expect(screen.getByText(translations.en.common.loading)).toBeInTheDocument();
   });
 });
